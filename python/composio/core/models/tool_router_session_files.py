@@ -351,8 +351,8 @@ class ToolRouterSessionFilesMount:
             if not p.is_file():
                 raise ValidationError(f"Not a file: {p}")
             content = p.read_bytes()
-            mime = mimetype or "application/octet-stream"
             rpath = remote_path or p.name
+            mime = mimetype or guess_mime_type(p.name)
             return content, rpath, mime
 
         if isinstance(input, (bytes, bytearray)):
