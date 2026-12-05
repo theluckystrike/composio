@@ -27,7 +27,7 @@ from composio.exceptions import (
     UnsafePathComponentError,
     ValidationError,
 )
-from composio.utils.mimetypes import get_extension_from_mime_type
+from composio.utils.mimetypes import get_extension_from_mime_type, guess as guess_mime_type
 from composio.utils.safe_path import open_unique_file, secure_basename_join
 from composio.utils.url_safety import (
     parse_content_length,
