@@ -363,7 +363,7 @@ class ToolRouterSessionFilesMount:
                     "is required. Example: files.upload(buffer, remote_path='data.json', "
                     "mimetype='application/json')"
                 )
-            mime = mimetype or "application/octet-stream"
+            mime = mimetype or (guess_mime_type(remote_path) if remote_path else "application/octet-stream")
             ext = get_extension_from_mime_type(mime)
             rpath = remote_path or f"upload-{generate_short_id()}.{ext}"
             return buffer, rpath, mime
